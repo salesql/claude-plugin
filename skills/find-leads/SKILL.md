@@ -55,7 +55,7 @@ Build the search from the resolved values. Sensible defaults:
   - Person location, when the place describes the people themselves ("sales leaders based in Spain", "engineers located in Spain") → `countries` only.
   - Both only when the ICP restricts both (e.g. Spanish companies, and the contacts must be based in Spain too).
   - If the phrasing doesn't make it clear, default to `organization_countries` and say so when you present the shortlist, offering to narrow to people who are also based there or to switch to people located there regardless of where their company is.
-- Add `has_emails: true` (or `has_emails_verified: true` when the user cares about deliverability) so results are actually contactable.
+- Add `has_work_emails: true` (and `has_work_phones: true` when the user also needs a company phone line) so results are actually contactable. These are the only contact filters `search_people` accepts: there is no filter on verification status, so when the user cares about deliverability, handle it after enrichment (Step 5).
 - Start with `page: 1` and the default `page_size` of 20.
 
 Results come back with **obfuscated** contact data (e.g. `...@acme.com`) — this is expected and free. `is_total_accurate` is only reliable on page 1.
@@ -82,12 +82,14 @@ When the user approves more than a handful of leads, use `enrich_person_bulk` (u
 
 Deliver the final list as a table: name, title, company, work emails (with verification status), company phone line, LinkedIn URL. If the user wants a file, write it as CSV.
 
+When the user cares about deliverability, use the `status` each enriched work email comes with: say which addresses are valid, and flag or leave out the rest, as the user prefers. If they want the addresses checked now, offer `verify_email` (one address) or `verify_emails_bulk` (up to 500 addresses). These spend verification credits, a balance separate from enrichment credits, so tell the user how many addresses you will check and wait for their confirmation before running them.
+
 ## Example
 
 **Input:** `/salesql:find-leads we sell an AI code-review tool for mid-size software companies in Spain`
 
 1. ICP: CTOs, VPs of Engineering, Heads of Engineering; industry "software development"; companies based in Spain (contacts may be based elsewhere); 51–200 employees. User confirms.
 2. `lookup` industry q="software" → slug; `lookup` country q="spain" → UUID; `lookup` company_size → "51-200" range value.
-3. `search_people` with `job_titles: ["CTO", "VP of Engineering", "Head of Engineering"]`, resolved `organization_industries`, `organization_countries`, `organization_employee_ranges`, `has_emails: true`.
+3. `search_people` with `job_titles: ["CTO", "VP of Engineering", "Head of Engineering"]`, resolved `organization_industries`, `organization_countries`, `organization_employee_ranges`, `has_work_emails: true`.
 4. Present 20 obfuscated matches; user picks 10.
 5. `enrich_person_bulk` with the 10 LinkedIn URLs (after asking about work history); deliver the table with work emails and company phone lines.
