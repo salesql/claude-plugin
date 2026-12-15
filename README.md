@@ -1,10 +1,10 @@
 # SalesQL for Claude
 
-The official [SalesQL](https://salesql.com) plugin for Claude. You can use it in Claude Code, Claude chat and Cowork. Find B2B leads, reveal their emails (with verification status) and phone numbers, check whether addresses accept mail, and enrich people and companies, all from your conversation. The plugin connects Claude to the SalesQL MCP server and adds a guided **Find Leads** workflow.
+The [SalesQL](https://salesql.com) plugin for Claude, made and maintained by SalesQL (SALESQL LTD), the company that operates salesql.com and the SalesQL MCP server. You can use it in Claude Code, Claude chat and Cowork. Find B2B leads, reveal their work emails (with verification status) and company phone lines, check whether addresses accept mail, and enrich people and companies, all from your conversation. The plugin connects Claude to the SalesQL MCP server and adds a guided **Find Leads** workflow.
 
 ## What the plugin contains and what it sends
 
-- **One remote MCP server**: `https://mcp.salesql.com/mcp` (declared in [`.mcp.json`](.mcp.json)). All data the plugin reads or sends goes to and from this server, which SalesQL operates. Claude sends it your search filters and the people, companies or email addresses you ask about. The server returns results from your SalesQL account.
+- **One remote MCP server**: `https://mcp.salesql.com/work/mcp` (declared in [`.mcp.json`](.mcp.json)). All data the plugin reads or sends goes to and from this server, which SalesQL operates. Claude sends it your search filters and the people, companies or email addresses you ask about. The server returns results from your SalesQL account.
 - **One skill**: [`find-leads`](skills/find-leads/SKILL.md). It contains instructions only. It runs no code, fetches nothing on its own and stores nothing.
 - No local commands, hooks, scripts or API keys.
 
@@ -33,7 +33,7 @@ You need a SalesQL account. The MCP server works on every SalesQL plan, includin
 
 | Skill | What it does |
 | --- | --- |
-| `/salesql:find-leads <business description or URL>` | End-to-end prospecting. It drafts your ideal customer profile, resolves the search filters, finds matching people, shows you a shortlist, and reveals contact details only for the leads you approve. |
+| `/salesql:find-leads <business description or URL>` | End-to-end prospecting. It drafts your ideal customer profile, resolves the search filters, finds matching people, shows you a shortlist, and reveals work contact details only for the leads you approve. |
 
 Example:
 
@@ -50,9 +50,9 @@ Once you're connected, ask Claude in plain language. The SalesQL MCP server prov
 | Tool | What it does | Credits |
 | --- | --- | --- |
 | `lookup` | Resolves valid filter values (industry, country, region, company size, company type) | Free |
-| `search_people` | Finds professionals by title, company, industry, location and more. Contact data comes back masked. | Free |
+| `search_people` | Finds professionals by title, company, industry, location and more. Work contact data comes back masked. | Free |
 | `search_organizations` | Finds companies by name, industry, location, size, type and founding year | Free |
-| `enrich_person` | Reveals one person's professional profile, emails and phone numbers | Up to 1 enrichment credit |
+| `enrich_person` | Reveals one person's professional profile (current title and employer, work history, city and country), work emails and the company's phone line | Up to 1 enrichment credit |
 | `enrich_person_bulk` | Reveals up to 100 people in one request | Up to 1 enrichment credit per person found |
 | `enrich_organization` | Gets one company's firmographic profile | Free |
 | `enrich_organization_bulk` | Enriches up to 100 companies in one request | Free |
@@ -61,6 +61,8 @@ Once you're connected, ask Claude in plain language. The SalesQL MCP server prov
 | `get_email_verification_job` | Reads the progress and results of a bulk verification job | Free |
 | `get_account_status` | Shows the connected account's plan, credits and limits | Free |
 
+The people tools return work contact details only: work email addresses and the company's main phone line.
+
 Example prompts:
 
 ```
@@ -68,7 +70,7 @@ Find 20 heads of sales at SaaS companies in Spain with 51-200 employees
 ```
 
 ```
-Reveal the work email and phone number for this LinkedIn profile: <url>
+Reveal the work email for this LinkedIn profile: <url>
 ```
 
 ```
@@ -79,15 +81,20 @@ What can you tell me about stripe.com? Company size, type, founding year and Lin
 Before I send this campaign, check which of these email addresses accept mail: <addresses>
 ```
 
-## Privacy
+## Data sources, legal basis and opt-out
 
-SalesQL is for B2B professional use only. Don't use it to locate private individuals or to get anyone's contact details for personal, non-business purposes. Read the [privacy policy](https://salesql.com/legal/privacy). People can opt out of SalesQL's database at the [privacy center](https://salesql.com/privacy-center).
+SalesQL (SALESQL LTD, a UK company) compiles business contact data from publicly accessible sources, such as company websites, professional directories, public registries and news; from work email addresses inferred from company email patterns; and from information contributed through the use of SalesQL's products, including its browser extension (the SalesQL Contributor Program). SalesQL processes this data under legitimate interests (Article 6(1)(f) UK and EU GDPR), supported by a documented Legitimate Interests Assessment and Data Protection Impact Assessment. Anyone listed can ask to be removed, with no SalesQL account needed, at https://salesql.com/privacy-center/remove or by emailing privacy@salesql.com. Full details: https://salesql.com/legal/privacy.
+
+## Acceptable use
+
+SalesQL is for B2B professional use only: sales, recruiting and marketing outreach to people in their work capacity. Don't use it to locate private individuals or to get anyone's contact details for non-business purposes. The [Acceptable Use Policy](https://salesql.com/legal/aup) and [Terms of Service](https://salesql.com/legal/terms) apply.
 
 ## Resources
 
 - [SalesQL MCP docs](https://salesql.com/docs/mcp): connection guides, prompt library, tools and troubleshooting
 - [SalesQL developer docs](https://salesql.com/docs): API and MCP
 - [SalesQL help center](https://salesql.com/help)
+- [SalesQL Privacy Center](https://salesql.com/privacy-center): opt-out, access and deletion requests
 
 ## License
 

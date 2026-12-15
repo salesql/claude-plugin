@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "salesql",
   "displayName": "SalesQL",
-  "description": "B2B prospecting and enrichment with SalesQL: find leads, reveal emails (with verification status) and phone numbers, verify email addresses, and enrich people and companies from your SalesQL account.",
-  "version": "0.2.0",
+  "description": "B2B prospecting and enrichment with SalesQL: find leads, reveal work emails (with verification status) and company phone lines, verify email addresses, and enrich people and companies from your SalesQL account.",
+  "version": "0.3.0",
   "author": {
     "name": "SalesQL",
     "url": "https://salesql.com"
@@ -24,8 +24,7 @@
     "b2b",
     "enrichment",
     "contacts",
-    "emails",
-    "phone-numbers",
+    "work-emails",
     "email-verification",
     "mcp"
   ]
