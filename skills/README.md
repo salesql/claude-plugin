@@ -14,4 +14,4 @@ Each skill is exposed as a slash command (`/salesql:<skill-name>`) and can also 
 
 | Skill | Command | What it does |
 | --- | --- | --- |
-| [find-leads](find-leads/SKILL.md) | `/salesql:find-leads` | Research a business's ICP, search for matching people, and reveal emails (with verification status) and phones for the leads you approve |
+| [find-leads](find-leads/SKILL.md) | `/salesql:find-leads` | Research a business's ICP, search for matching people, and reveal work emails (with verification status) and company phone lines for the leads you approve |

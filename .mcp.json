@@ -2,7 +2,7 @@
   "mcpServers": {
     "salesql": {
       "type": "http",
-      "url": "https://mcp.salesql.com/mcp"
+      "url": "https://mcp.salesql.com/work/mcp"
     }
   }
 }
