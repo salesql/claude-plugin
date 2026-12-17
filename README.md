@@ -33,7 +33,7 @@ The plugin signs in to SalesQL with OAuth, so there are no API keys to copy or p
 2. Your browser opens the SalesQL login page.
 3. Sign in and approve the connection.
 
-You need a SalesQL account. The MCP server works on every SalesQL plan, including Free. For other clients, a prompt library and troubleshooting, see the [SalesQL MCP docs](https://salesql.com/docs/mcp).
+You need a SalesQL account. The MCP server works on every SalesQL plan, including Free. For setup steps in Claude and Claude Code, example prompts, credits and troubleshooting, see the [SalesQL for Claude guide](https://salesql.com/docs/mcp/claude).
 
 ## Skills
 
@@ -97,7 +97,7 @@ SalesQL is for B2B professional use only: sales, recruiting and marketing outrea
 
 ## Resources
 
-- [SalesQL MCP docs](https://salesql.com/docs/mcp): connection guides, prompt library, tools and troubleshooting
+- [SalesQL for Claude](https://salesql.com/docs/mcp/claude): setup in Claude and Claude Code, example prompts, tools, credits and troubleshooting
 - [SalesQL developer docs](https://salesql.com/docs): API and MCP
 - [SalesQL help center](https://salesql.com/help)
 - [SalesQL Privacy Center](https://salesql.com/privacy-center): opt-out, access and deletion requests
