@@ -1,6 +1,12 @@
 # SalesQL for Claude
 
-The [SalesQL](https://salesql.com) plugin for Claude, made and maintained by SalesQL (SALESQL LTD), the company that operates salesql.com and the SalesQL MCP server. You can use it in Claude Code, Claude chat and Cowork. Find B2B leads, reveal their work emails (with verification status) and company phone lines, check whether addresses accept mail, and enrich people and companies, all from your conversation. The plugin connects Claude to the SalesQL MCP server and adds a guided **Find Leads** workflow.
+**Find B2B leads and reveal their work emails**
+
+The [SalesQL](https://salesql.com) plugin for Claude, made and maintained by SalesQL (SALESQL LTD), the company that operates salesql.com and the SalesQL MCP server. You can use it in Claude Code, Claude chat and Cowork. The plugin connects Claude to the SalesQL MCP server and adds a guided **Find Leads** workflow.
+
+Connect SalesQL to Claude to find, qualify and enrich B2B leads without leaving your chat. Search SalesQL's database of professionals by job title, industry, location, company size and company type, then reveal the work emails and company phone lines SalesQL holds for the people you choose. Each email comes with its verification status. Enrich individual people or companies, or lists of up to 100 records at a time, verify whether email addresses accept mail before you reach out, and check which SalesQL account is connected and its credit balance.
+
+Search results show contact data in masked form; work contact details are returned only for the people you choose to reveal. Requires a SalesQL account: revealing contact details and verifying emails use credits from that account. Built for sales, recruiting and marketing teams doing B2B prospecting. Connect with your SalesQL login via OAuth, no API key needed. SalesQL is for business use only and must not be used to locate private individuals.
 
 ## What the plugin contains and what it sends
 
